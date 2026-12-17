@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <!-- 当前版本：V2.5.0 -->
+  <!-- 当前版本：V2.5.1 -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f4eee5">
@@ -10,8 +10,8 @@
   <meta name="description" content="朱义奇与李珍的婚礼邀请函 · 2027年1月2日 · 江西吉安青原山">
   <title>朱义奇 &amp; 李珍｜婚礼邀请函</title>
 
-  <!-- 图片预加载：地址与第二页 img 的 src 保持一致 -->
-  <link rel="preload" as="image" href="./1.png?v=2.5.0" fetchpriority="high">
+  <!-- 图片预加载：与第二页图片地址保持一致 -->
+  <link rel="preload" as="image" href="./1.png?v=2.5.1" fetchpriority="high">
 
   <style>
     :root {
@@ -28,9 +28,13 @@
       --sans: "PingFang SC","Microsoft YaHei",sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html,body { min-height: 100%; }
+    html, body {
+      min-height: 100%;
+    }
 
     body {
       margin: 0;
@@ -51,11 +55,15 @@
       pointer-events: none;
       opacity: .12;
       background-image: repeating-linear-gradient(
-        0deg,rgba(120,95,70,.025) 0 1px,transparent 1px 4px
+        0deg,
+        rgba(120,95,70,.025) 0 1px,
+        transparent 1px 4px
       );
     }
 
-    button { font: inherit; }
+    button {
+      font: inherit;
+    }
 
     .ambient {
       position: fixed;
@@ -127,8 +135,14 @@
       transform: rotate(45deg);
     }
 
-    .brand-mark span { transform: rotate(-45deg); }
-    .topbar-right { text-align: right; line-height: 1.8; }
+    .brand-mark span {
+      transform: rotate(-45deg);
+    }
+
+    .topbar-right {
+      text-align: right;
+      line-height: 1.8;
+    }
 
     .experience {
       position: relative;
@@ -136,7 +150,6 @@
       padding: 4px 0 16px;
     }
 
-    /* 页面整体收窄、加高，让竖版婚纱照更醒目 */
     .book-wrap {
       width: min(1000px,calc(100% - 32px));
       margin: 0 auto;
@@ -191,8 +204,13 @@
       pointer-events: none;
     }
 
-    .page.is-turned { transform: rotateY(-180deg); }
-    .page.is-hidden { display: none; }
+    .page.is-turned {
+      transform: rotateY(-180deg);
+    }
+
+    .page.is-hidden {
+      display: none;
+    }
 
     .page-inner {
       position: relative;
@@ -205,7 +223,9 @@
       scrollbar-color: rgba(173,145,97,.45) transparent;
     }
 
-    .page-inner::-webkit-scrollbar { width: 5px; }
+    .page-inner::-webkit-scrollbar {
+      width: 5px;
+    }
 
     .page-inner::-webkit-scrollbar-thumb {
       background: rgba(173,145,97,.4);
@@ -320,15 +340,22 @@
       text-align: center;
     }
 
-    .cover-copy .names { justify-content: center; }
+    .cover-copy .names {
+      justify-content: center;
+    }
 
     .cover-copy .gold-rule {
       margin-left: auto;
       margin-right: auto;
     }
 
-    .cover-copy .date-row { justify-content: center; }
-    .cover-copy .open-btn { margin-top: 34px; }
+    .cover-copy .date-row {
+      justify-content: center;
+    }
+
+    .cover-copy .open-btn {
+      margin-top: 34px;
+    }
 
     .open-btn {
       margin-top: 27px;
@@ -351,9 +378,14 @@
       transform: translateY(-2px);
     }
 
-    .open-btn span { font-size: 16px; }
+    .open-btn span {
+      font-size: 16px;
+    }
 
-    /* 首页署名 */
+    /* ==================================================
+       首页设计署名：中文铭牌
+       ================================================== */
+
     .designer-credit {
       position: absolute;
       left: 0;
@@ -362,54 +394,76 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       z-index: 3;
     }
 
     .credit-rule {
-      width: clamp(24px,7vw,68px);
+      width: clamp(22px,7vw,65px);
       height: 1px;
       background: linear-gradient(
-        90deg,transparent,rgba(173,145,97,.65)
+        90deg,
+        transparent,
+        rgba(173,145,97,.7)
       );
     }
 
-    .credit-rule:last-child { transform: rotate(180deg); }
+    .credit-rule:last-child {
+      transform: rotate(180deg);
+    }
 
     .credit-content {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 13px;
+      padding: 9px 19px;
       white-space: nowrap;
+      border: 1px solid rgba(173,145,97,.42);
+      border-radius: 3px;
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.58),
+        rgba(238,229,215,.45)
+      );
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,.25),
+        0 4px 14px rgba(83,58,37,.045);
+    }
+
+    .credit-item {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
     }
 
     .credit-label {
-      color: #a18f78;
-      font: 8px Georgia,serif;
-      letter-spacing: .2em;
+      color: #9b896f;
+      font: 10px var(--serif);
+      letter-spacing: .1em;
     }
 
     .credit-name {
       color: var(--wine-deep);
       font: 15px var(--serif);
-      letter-spacing: .16em;
-      padding-left: 9px;
-      border-left: 1px solid rgba(173,145,97,.5);
+      font-weight: 600;
+      letter-spacing: .13em;
     }
 
     .credit-version {
       color: #9c8157;
-      font: 9px Georgia,serif;
-      letter-spacing: .12em;
-      padding: 5px 8px;
-      border: 1px solid rgba(173,145,97,.38);
-      border-radius: 2px;
-      background: rgba(255,255,255,.3);
+      font: 10px Georgia,serif;
+      letter-spacing: .1em;
+    }
+
+    .credit-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(173,145,97,.45);
     }
 
     /* =====================================================
        第二页：婚纱照 + 一行寄语
-       去掉厚相框，照片成为页面视觉中心
        ===================================================== */
 
     .story-page-inner {
@@ -431,7 +485,7 @@
       min-height: 0;
     }
 
-    /* 不再使用厚重白色相框 */
+    /* 轻薄照片展示，不使用厚重相框 */
     .story-photo-frame {
       position: relative;
       width: 100%;
@@ -448,7 +502,6 @@
       box-shadow: none;
     }
 
-    /* 极细的装饰线，不遮挡照片 */
     .story-photo-frame::before {
       content: "";
       position: absolute;
@@ -474,7 +527,9 @@
       filter: drop-shadow(0 12px 22px rgba(57,39,29,.15));
     }
 
-    .story-photo.is-loaded { opacity: 1; }
+    .story-photo.is-loaded {
+      opacity: 1;
+    }
 
     .story-photo.is-error {
       opacity: 1;
@@ -483,7 +538,7 @@
       font-size: 13px;
     }
 
-    /* 第二页底部一行寄语 */
+    /* 底部单行寄语 */
     .story-quote {
       display: flex;
       align-items: center;
@@ -503,7 +558,9 @@
       width: clamp(22px,6vw,70px);
       height: 1px;
       background: linear-gradient(
-        90deg,transparent,rgba(173,145,97,.8)
+        90deg,
+        transparent,
+        rgba(173,145,97,.8)
       );
       flex-shrink: 0;
     }
@@ -512,7 +569,10 @@
       transform: rotate(180deg);
     }
 
-    /* 第三页流程 */
+    /* =====================================================
+       第三页：婚礼流程
+       ===================================================== */
+
     .center-page {
       display: flex;
       flex-direction: column;
@@ -608,7 +668,10 @@
       margin-top: 22px;
     }
 
-    /* 第四页地点 */
+    /* =====================================================
+       第四页：婚礼地点
+       ===================================================== */
+
     .venue-layout {
       display: grid;
       grid-template-columns: .85fr 1.15fr;
@@ -625,7 +688,9 @@
       min-height: 240px;
       border: 1px solid var(--line);
       background: linear-gradient(
-        145deg,rgba(255,255,255,.7),rgba(238,229,215,.6)
+        145deg,
+        rgba(255,255,255,.7),
+        rgba(238,229,215,.6)
       );
       text-align: center;
       padding: 24px;
@@ -643,7 +708,9 @@
       margin-bottom: 26px;
     }
 
-    .venue-emblem .seal span { transform: rotate(-45deg); }
+    .venue-emblem .seal span {
+      transform: rotate(-45deg);
+    }
 
     .venue-name {
       color: var(--wine-deep);
@@ -683,7 +750,10 @@
       letter-spacing: .04em;
     }
 
-    /* 第五页落款 */
+    /* =====================================================
+       第五页：落款
+       ===================================================== */
+
     .closing-content {
       min-height: 100%;
       display: flex;
@@ -709,7 +779,9 @@
         0 0 0 12px rgba(173,145,97,.05);
     }
 
-    .big-seal span { transform: rotate(-45deg); }
+    .big-seal span {
+      transform: rotate(-45deg);
+    }
 
     .closing-title {
       color: var(--wine-deep);
@@ -752,7 +824,10 @@
       42% { transform: scale(1.12); }
     }
 
-    /* 翻页控制 */
+    /* =====================================================
+       翻页控制
+       ===================================================== */
+
     .page-controls {
       width: min(1000px,calc(100% - 32px));
       margin: 17px auto 0;
@@ -828,6 +903,10 @@
       padding: 10px 20px 30px;
     }
 
+    /* =====================================================
+       背景音乐
+       ===================================================== */
+
     .music-btn {
       position: fixed;
       right: 22px;
@@ -852,7 +931,10 @@
       to { transform: rotate(360deg); }
     }
 
-    /* 爱心、花瓣、星光 */
+    /* =====================================================
+       爱心、花瓣和星光
+       ===================================================== */
+
     .hearts,.petals,.sparkles {
       position: fixed;
       inset: 0;
@@ -891,7 +973,9 @@
       height: calc(var(--size,10px) * 1.45);
       border-radius: 90% 5% 90% 5%;
       background: linear-gradient(
-        145deg,rgba(226,190,177,.8),rgba(169,91,99,.56)
+        145deg,
+        rgba(226,190,177,.8),
+        rgba(169,91,99,.56)
       );
       animation: petal-fall var(--duration,14s) linear infinite;
       animation-delay: var(--delay,0s);
@@ -955,7 +1039,10 @@
       }
     }
 
-    /* 手机和平板 */
+    /* =====================================================
+       手机和平板适配
+       ===================================================== */
+
     @media (max-width:760px) {
       .ambient::before,
       .ambient::after {
@@ -980,8 +1067,13 @@
         min-height: 650px;
       }
 
-      .page { border-radius: 3px 9px 9px 3px; }
-      .page::before { inset: 8px; }
+      .page {
+        border-radius: 3px 9px 9px 3px;
+      }
+
+      .page::before {
+        inset: 8px;
+      }
 
       .page-inner {
         padding: 27px 26px 32px;
@@ -994,15 +1086,22 @@
         padding: 34px 2% 65px;
       }
 
-      .cover-copy { text-align: center; }
-      .kicker { font-size: 9px; }
+      .cover-copy {
+        text-align: center;
+      }
+
+      .kicker {
+        font-size: 9px;
+      }
 
       .display-title {
         font-size: clamp(35px,10vw,49px);
         margin-top: 15px;
       }
 
-      .sub-en { font-size: 9px; }
+      .sub-en {
+        font-size: 9px;
+      }
 
       .names {
         justify-content: center;
@@ -1011,8 +1110,14 @@
         gap: 12px;
       }
 
-      .gold-rule { margin: 17px auto; }
-      .small-copy { font-size: 13px; line-height: 1.9; }
+      .gold-rule {
+        margin: 17px auto;
+      }
+
+      .small-copy {
+        font-size: 13px;
+        line-height: 1.9;
+      }
 
       .date-row {
         justify-content: center;
@@ -1020,23 +1125,56 @@
         gap: 12px;
       }
 
-      .date-main { font-size: clamp(29px,8vw,37px); }
-      .date-lunar { font-size: 10px; text-align: left; }
-      .location-line { margin-top: 15px; font-size: 9px; }
-      .cover-copy .open-btn { margin-top: 31px; }
-
-      /* 手机首页署名 */
-      .designer-credit {
-        bottom: 13px;
-        gap: 8px;
+      .date-main {
+        font-size: clamp(29px,8vw,37px);
       }
 
-      .credit-label { font-size: 7px; }
-      .credit-name { font-size: 13px; }
-      .credit-version { font-size: 8px; padding: 4px 6px; }
-      .credit-rule { width: 18px; }
+      .date-lunar {
+        font-size: 10px;
+        text-align: left;
+      }
 
-      /* 第二页：最大化照片区域 */
+      .location-line {
+        margin-top: 15px;
+        font-size: 9px;
+      }
+
+      .cover-copy .open-btn {
+        margin-top: 31px;
+      }
+
+      /* 手机端署名 */
+      .designer-credit {
+        bottom: 13px;
+        gap: 7px;
+      }
+
+      .credit-content {
+        gap: 8px;
+        padding: 8px 12px;
+      }
+
+      .credit-label {
+        font-size: 9px;
+      }
+
+      .credit-name {
+        font-size: 13px;
+      }
+
+      .credit-version {
+        font-size: 9px;
+      }
+
+      .credit-divider {
+        height: 14px;
+      }
+
+      .credit-rule {
+        width: 15px;
+      }
+
+      /* 手机第二页：照片占满主体区域 */
       [data-page="1"] .page-inner {
         padding: 13px 9px 13px;
       }
@@ -1072,8 +1210,13 @@
         width: 22px;
       }
 
-      .section-heading h2 { font-size: 27px; }
-      .section-heading p { font-size: 11px; }
+      .section-heading h2 {
+        font-size: 27px;
+      }
+
+      .section-heading p {
+        font-size: 11px;
+      }
 
       .countdown {
         gap: 7px;
@@ -1086,15 +1229,22 @@
         padding: 10px 4px 8px;
       }
 
-      .count-number { font-size: 23px; }
-      .count-label { font-size: 8px; }
+      .count-number {
+        font-size: 23px;
+      }
+
+      .count-label {
+        font-size: 8px;
+      }
 
       .schedule-item {
         min-height: 100px;
         gap: 8px;
       }
 
-      .schedule-time { font-size: 23px; }
+      .schedule-time {
+        font-size: 23px;
+      }
 
       .schedule-desc {
         font-size: 10px;
@@ -1119,7 +1269,9 @@
         margin-bottom: 17px;
       }
 
-      .venue-name { font-size: 21px; }
+      .venue-name {
+        font-size: 21px;
+      }
 
       .venue-info {
         padding: 17px 4px 0;
@@ -1142,19 +1294,40 @@
         margin-bottom: 34px;
       }
 
-      .closing-title { font-size: 34px; }
-      .closing-names { font-size: 18px; }
+      .closing-title {
+        font-size: 34px;
+      }
+
+      .closing-names {
+        font-size: 18px;
+      }
 
       .nav-btn {
         padding: 9px 11px;
         font-size: 9px;
       }
 
-      .page-controls { gap: 7px; }
-      .page-progress { gap: 5px; }
-      .progress-dot { width: 5px; height: 5px; }
-      .progress-dot.active { width: 17px; }
-      .page-counter { min-width: 34px; font-size: 9px; }
+      .page-controls {
+        gap: 7px;
+      }
+
+      .page-progress {
+        gap: 5px;
+      }
+
+      .progress-dot {
+        width: 5px;
+        height: 5px;
+      }
+
+      .progress-dot.active {
+        width: 17px;
+      }
+
+      .page-counter {
+        min-width: 34px;
+        font-size: 9px;
+      }
     }
 
     @media (max-width:390px) {
@@ -1163,7 +1336,9 @@
         padding-right: 21px;
       }
 
-      .cover-layout { gap: 15px; }
+      .cover-layout {
+        gap: 15px;
+      }
 
       [data-page="1"] .page-inner {
         padding-left: 6px;
@@ -1180,11 +1355,25 @@
         letter-spacing: .15em;
       }
 
-      .story-body { font-size: 10px; }
-      .schedule-time { font-size: 20px; }
-      .schedule-desc { font-size: 9px; }
-      .venue-info { font-size: 11px; }
-      .nav-btn span { display: none; }
+      .story-body {
+        font-size: 10px;
+      }
+
+      .schedule-time {
+        font-size: 20px;
+      }
+
+      .schedule-desc {
+        font-size: 9px;
+      }
+
+      .venue-info {
+        font-size: 11px;
+      }
+
+      .nav-btn span {
+        display: none;
+      }
     }
 
     @media (prefers-reduced-motion:reduce) {
@@ -1262,14 +1451,24 @@
                 </button>
               </div>
 
-              <!-- 设计署名及版本号 -->
+              <!-- 首页设计署名与版本 -->
               <div class="designer-credit">
                 <span class="credit-rule"></span>
+
                 <div class="credit-content">
-                  <span class="credit-label">DESIGNED BY</span>
-                  <strong class="credit-name">朱义奇</strong>
-                  <span class="credit-version">V2.5.0</span>
+                  <span class="credit-item">
+                    <span class="credit-label">设计：</span>
+                    <strong class="credit-name">朱义奇</strong>
+                  </span>
+
+                  <span class="credit-divider"></span>
+
+                  <span class="credit-item">
+                    <span class="credit-label">版本：</span>
+                    <strong class="credit-version">V2.5.1</strong>
+                  </span>
                 </div>
+
                 <span class="credit-rule"></span>
               </div>
             </div>
@@ -1289,7 +1488,7 @@
                 <img
                   class="story-photo"
                   id="storyPhoto"
-                  src="./1.png?v=2.5.0"
+                  src="./1.png?v=2.5.1"
                   width="592"
                   height="738"
                   loading="eager"
@@ -1474,8 +1673,8 @@
 
       // =====================================================
       // 图片加载与解码
-      // 1.png 在 HTML 头部通过 preload 提前下载。
-      // 这里负责加载完成后的解码与淡入显示。
+      // 1.png 已经通过 head 中的 preload 提前下载。
+      // 这里确认加载完成并解码，再淡入显示。
       // =====================================================
 
       const storyPhoto = document.getElementById('storyPhoto');
@@ -1507,14 +1706,14 @@
           'error',
           () => {
             storyPhoto.alt =
-              '婚纱照加载失败，请确认 1.png 与 index.html 位于同一目录';
+              '婚纱照加载失败，请确认 1.png 与 index.html 在同一目录';
 
             storyPhoto.classList.add('is-error');
           },
           { once: true }
         );
 
-        // 图片可能已由 preload 提前下载完成。
+        // 图片可能已经由 preload 提前下载完成。
         if (storyPhoto.complete && storyPhoto.naturalWidth > 0) {
           revealStoryPhoto();
         }
@@ -1540,7 +1739,7 @@
         const page = pages[current];
         const nextPage = pages[current + 1];
 
-        // 先显示下一页，避免翻页时出现空白。
+        // 先显示下一页，防止翻页出现空白。
         nextPage.classList.remove('is-hidden');
         page.classList.add('is-turned');
 
