@@ -2,909 +2,854 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f4eee5" />
-  <meta name="color-scheme" content="light" />
-  <meta name="description" content="朱义奇与李珍的婚礼邀请函 · 2027年1月2日 · 江西吉安青原山" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4eee5">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="朱义奇与李珍的婚礼邀请函 · 2027年1月2日 · 江西吉安青原山">
   <title>朱义奇 &amp; 李珍｜婚礼邀请函</title>
+
+  <!-- 提前下载第二页照片，翻页时无需等待 -->
+  <link rel="preload" as="image" href="./1.png" fetchpriority="high">
 
   <style>
     :root {
       --paper: #f4eee5;
       --paper-light: #fbf8f2;
-      --paper-shadow: #e8dfd1;
       --ink: #302923;
       --muted: #81766b;
       --wine: #78383e;
       --wine-deep: #51272e;
       --gold: #ad9161;
       --gold-light: #d9c49f;
-      --line: rgba(117, 91, 66, .22);
-      --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
-      --sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+      --line: rgba(117,91,66,.22);
+      --serif: "Songti SC","STSong","Noto Serif SC","SimSun",serif;
+      --sans: "PingFang SC","Microsoft YaHei",sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html, body {
-      min-height: 100%;
-    }
+    html,body { min-height:100%; }
 
     body {
-      margin: 0;
-      color: var(--ink);
-      font-family: var(--sans);
+      margin:0;
+      color:var(--ink);
+      font-family:var(--sans);
       background:
-        radial-gradient(ellipse at 13% 12%, rgba(255,255,255,.86), transparent 34%),
-        radial-gradient(ellipse at 90% 84%, rgba(213,193,163,.25), transparent 35%),
-        linear-gradient(135deg, #eee6da, #f7f2e9 48%, #e9dfd1);
-      overflow-x: hidden;
+        radial-gradient(ellipse at 13% 12%,rgba(255,255,255,.86),transparent 34%),
+        radial-gradient(ellipse at 90% 84%,rgba(213,193,163,.25),transparent 35%),
+        linear-gradient(135deg,#eee6da,#f7f2e9 48%,#e9dfd1);
+      overflow-x:hidden;
     }
 
     body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      pointer-events: none;
-      opacity: .12;
-      background-image: repeating-linear-gradient(
-        0deg,
-        rgba(120,95,70,.025) 0 1px,
-        transparent 1px 4px
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:20;
+      pointer-events:none;
+      opacity:.12;
+      background-image:repeating-linear-gradient(
+        0deg,rgba(120,95,70,.025) 0 1px,transparent 1px 4px
       );
     }
 
-    button {
-      font: inherit;
-    }
+    button { font:inherit; }
 
     .ambient {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:1;
     }
 
-    .ambient::before,
-    .ambient::after {
-      content: "";
-      position: absolute;
-      width: 44vw;
-      height: 44vw;
-      border-radius: 50%;
-      border: 1px solid rgba(173,145,97,.13);
-      left: -18vw;
-      top: 18%;
-      animation: halo 18s ease-in-out infinite alternate;
+    .ambient::before,.ambient::after {
+      content:"";
+      position:absolute;
+      width:44vw;
+      height:44vw;
+      border-radius:50%;
+      border:1px solid rgba(173,145,97,.13);
+      left:-18vw;
+      top:18%;
+      animation:halo 18s ease-in-out infinite alternate;
     }
 
     .ambient::after {
-      width: 36vw;
-      height: 36vw;
-      left: auto;
-      right: -14vw;
-      top: 48%;
-      animation-delay: -7s;
+      width:36vw;
+      height:36vw;
+      left:auto;
+      right:-14vw;
+      top:48%;
+      animation-delay:-7s;
     }
 
     @keyframes halo {
-      to {
-        transform: translate(4vw,-2vh) scale(1.12);
-        opacity: .42;
-      }
+      to { transform:translate(4vw,-2vh) scale(1.12); opacity:.42; }
     }
 
     .topbar {
-      position: relative;
-      z-index: 3;
-      width: min(1180px, calc(100% - 48px));
-      height: 68px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: .26em;
-      text-transform: uppercase;
+      position:relative;
+      z-index:3;
+      width:min(1180px,calc(100% - 48px));
+      height:68px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      color:var(--muted);
+      font-size:9px;
+      letter-spacing:.26em;
+      text-transform:uppercase;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display:flex; align-items:center; gap:12px; }
 
     .brand-mark {
-      width: 27px;
-      height: 27px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(120,56,62,.48);
-      color: var(--wine);
-      font-family: var(--serif);
-      font-size: 15px;
-      transform: rotate(45deg);
+      width:27px;
+      height:27px;
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(120,56,62,.48);
+      color:var(--wine);
+      font-family:var(--serif);
+      font-size:15px;
+      transform:rotate(45deg);
     }
 
-    .brand-mark span {
-      transform: rotate(-45deg);
-    }
-
-    .topbar-right {
-      text-align: right;
-      line-height: 1.8;
-    }
+    .brand-mark span { transform:rotate(-45deg); }
+    .topbar-right { text-align:right; line-height:1.8; }
 
     .experience {
-      position: relative;
-      z-index: 4;
-      padding: 4px 0 16px;
+      position:relative;
+      z-index:4;
+      padding:4px 0 16px;
     }
 
     .book-wrap {
-      width: min(1100px, calc(100% - 44px));
-      margin: 0 auto;
-      perspective: 2200px;
+      width:min(1100px,calc(100% - 44px));
+      margin:0 auto;
+      perspective:2200px;
     }
 
     .book {
-      position: relative;
-      width: 100%;
-      height: min(76svh, 740px);
-      min-height: 600px;
-      transform-style: preserve-3d;
-      box-shadow: 0 28px 34px rgba(58,42,31,.12);
+      position:relative;
+      width:100%;
+      height:min(76svh,740px);
+      min-height:600px;
+      transform-style:preserve-3d;
+      box-shadow:0 28px 34px rgba(58,42,31,.12);
     }
 
     .page {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      transform-origin: left center;
-      transform: rotateY(0deg);
-      transform-style: preserve-3d;
-      backface-visibility: hidden;
-      transition: transform .92s cubic-bezier(.72,.02,.22,1);
-      border: 1px solid rgba(155,126,85,.38);
-      border-radius: 4px 13px 13px 4px;
-      background: var(--paper-light);
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      transform-origin:left center;
+      transform:rotateY(0deg);
+      transform-style:preserve-3d;
+      backface-visibility:hidden;
+      transition:transform .92s cubic-bezier(.72,.02,.22,1);
+      border:1px solid rgba(155,126,85,.38);
+      border-radius:4px 13px 13px 4px;
+      background:var(--paper-light);
       box-shadow:
         inset 7px 0 13px rgba(83,58,37,.045),
         inset 0 0 0 6px rgba(255,255,255,.35);
     }
 
     .page::before {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      z-index: 0;
-      pointer-events: none;
-      border: 1px solid rgba(173,145,97,.25);
+      content:"";
+      position:absolute;
+      inset:12px;
+      z-index:0;
+      pointer-events:none;
+      border:1px solid rgba(173,145,97,.25);
     }
 
     .page::after {
-      content: "囍";
-      position: absolute;
-      right: 5%;
-      bottom: 1%;
-      z-index: 0;
-      color: rgba(120,56,62,.035);
-      font-family: var(--serif);
-      font-size: clamp(130px, 23vw, 260px);
-      line-height: 1;
-      pointer-events: none;
+      content:"囍";
+      position:absolute;
+      right:5%;
+      bottom:1%;
+      z-index:0;
+      color:rgba(120,56,62,.035);
+      font-family:var(--serif);
+      font-size:clamp(130px,23vw,260px);
+      line-height:1;
+      pointer-events:none;
     }
 
-    .page.is-turned {
-      transform: rotateY(-180deg);
-    }
-
-    .page.is-turning {
-      will-change: transform;
-    }
-
-    .page.is-hidden {
-      display: none;
-    }
+    .page.is-turned { transform:rotateY(-180deg); }
+    .page.is-hidden { display:none; }
 
     .page-inner {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      overflow: auto;
-      padding: clamp(34px, 5.2vw, 66px) clamp(28px, 6vw, 78px);
-      scrollbar-width: thin;
-      scrollbar-color: rgba(173,145,97,.45) transparent;
+      position:relative;
+      z-index:1;
+      width:100%;
+      height:100%;
+      overflow:auto;
+      padding:clamp(34px,5.2vw,66px) clamp(28px,6vw,78px);
+      scrollbar-width:thin;
+      scrollbar-color:rgba(173,145,97,.45) transparent;
     }
 
-    .page-inner::-webkit-scrollbar {
-      width: 5px;
-    }
-
+    .page-inner::-webkit-scrollbar { width:5px; }
     .page-inner::-webkit-scrollbar-thumb {
-      background: rgba(173,145,97,.4);
-      border-radius: 10px;
+      background:rgba(173,145,97,.4);
+      border-radius:10px;
     }
 
     .page-index {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #9a8b78;
-      font: 9px Georgia, serif;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#9a8b78;
+      font:9px Georgia,serif;
+      letter-spacing:.24em;
+      text-transform:uppercase;
+      padding-bottom:14px;
+      border-bottom:1px solid var(--line);
     }
 
     .kicker {
-      color: var(--gold);
-      font: 10px Georgia, serif;
-      letter-spacing: .34em;
-      text-transform: uppercase;
+      color:var(--gold);
+      font:10px Georgia,serif;
+      letter-spacing:.34em;
+      text-transform:uppercase;
     }
 
     .display-title {
-      color: var(--wine-deep);
-      font: 400 clamp(38px, 5.4vw, 66px)/1.35 var(--serif);
-      letter-spacing: .13em;
-      margin: 22px 0 0;
+      color:var(--wine-deep);
+      font:400 clamp(38px,5.4vw,66px)/1.35 var(--serif);
+      letter-spacing:.13em;
+      margin:22px 0 0;
     }
 
     .sub-en {
-      color: #8f8376;
-      font: 10px Georgia, serif;
-      letter-spacing: .26em;
-      margin-top: 12px;
-    }
-
-    .ornament {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--gold);
-      margin: 23px 0;
-    }
-
-    .ornament::before,
-    .ornament::after {
-      content: "";
-      height: 1px;
-      width: 42px;
-      background: var(--gold-light);
+      color:#8f8376;
+      font:10px Georgia,serif;
+      letter-spacing:.26em;
+      margin-top:12px;
     }
 
     .names {
-      display: flex;
-      align-items: center;
-      gap: 17px;
-      margin-top: 30px;
-      color: var(--ink);
-      font: 400 clamp(25px, 3vw, 35px) var(--serif);
-      letter-spacing: .2em;
-      white-space: nowrap;
+      display:flex;
+      align-items:center;
+      gap:17px;
+      margin-top:30px;
+      color:var(--ink);
+      font:400 clamp(25px,3vw,35px) var(--serif);
+      letter-spacing:.2em;
+      white-space:nowrap;
     }
 
     .names .amp {
-      color: var(--gold);
-      font: italic 22px Georgia, serif;
-      letter-spacing: 0;
+      color:var(--gold);
+      font:italic 22px Georgia,serif;
+      letter-spacing:0;
     }
 
     .small-copy {
-      color: #665b50;
-      font: 15px/2.15 var(--serif);
-      letter-spacing: .1em;
+      color:#665b50;
+      font:15px/2.15 var(--serif);
+      letter-spacing:.1em;
     }
 
     .gold-rule {
-      width: 48px;
-      height: 1px;
-      background: var(--gold);
-      margin: 24px 0;
+      width:48px;
+      height:1px;
+      background:var(--gold);
+      margin:24px 0;
     }
 
     .date-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 18px;
-      margin-top: 28px;
+      display:flex;
+      align-items:flex-end;
+      gap:18px;
+      margin-top:28px;
     }
 
     .date-main {
-      color: var(--wine);
-      font: 39px/1 Georgia, serif;
-      letter-spacing: .04em;
-      white-space: nowrap;
+      color:var(--wine);
+      font:39px/1 Georgia,serif;
+      letter-spacing:.04em;
+      white-space:nowrap;
     }
 
     .date-lunar {
-      color: var(--muted);
-      font: 12px/1.9 var(--serif);
-      letter-spacing: .1em;
+      color:var(--muted);
+      font:12px/1.9 var(--serif);
+      letter-spacing:.1em;
     }
 
     .location-line {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .22em;
-      margin-top: 23px;
+      color:var(--muted);
+      font-size:10px;
+      letter-spacing:.22em;
+      margin-top:23px;
     }
 
     .cover-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      justify-items: center;
-      align-content: center;
-      min-height: calc(100% - 32px);
-      padding: 30px 5% 18px;
-      text-align: center;
+      display:grid;
+      grid-template-columns:1fr;
+      justify-items:center;
+      align-content:center;
+      min-height:calc(100% - 32px);
+      padding:30px 5% 18px;
+      text-align:center;
     }
 
     .cover-copy {
-      position: relative;
-      z-index: 2;
-      width: min(720px, 100%);
-      text-align: center;
+      position:relative;
+      z-index:2;
+      width:min(720px,100%);
+      text-align:center;
     }
 
-    .cover-copy .names {
-      justify-content: center;
-    }
+    .cover-copy .names { justify-content:center; }
 
     .cover-copy .gold-rule {
-      margin-left: auto;
-      margin-right: auto;
+      margin-left:auto;
+      margin-right:auto;
     }
 
-    .cover-copy .date-row {
-      justify-content: center;
-    }
-
-    .cover-copy .open-btn {
-      margin-top: 34px;
-    }
-
-    /* 第二页照片：电脑端加大 */
-    .story-photo-frame {
-      margin: 0 auto;
-      position: relative;
-      align-self: center;
-      width: min(100%, 420px);
-      padding: 9px;
-      background: rgba(255,255,255,.76);
-      border: 1px solid rgba(173,145,97,.62);
-      box-shadow: 0 17px 36px rgba(62,45,32,.11);
-      transform: rotate(1deg);
-      flex-shrink: 0;
-    }
-
-    .story-photo-frame::before {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(173,145,97,.22);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .story-photo {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: min(62svh, 500px);
-      aspect-ratio: 592 / 738;
-      object-fit: contain;
-      background: #eee8df;
-      opacity: 0;
-      transition: opacity .25s ease;
-    }
-
-    .story-photo.is-loaded {
-      opacity: 1;
-    }
-
-    .story-photo.is-error {
-      opacity: 1;
-      padding: 20px;
-      color: var(--wine);
-      font-size: 12px;
-    }
-
-    .photo-caption {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font: 9px Georgia, serif;
-      letter-spacing: .16em;
-      padding: 11px 3px 1px;
-    }
+    .cover-copy .date-row { justify-content:center; }
+    .cover-copy .open-btn { margin-top:34px; }
 
     .open-btn {
-      margin-top: 27px;
-      display: inline-flex;
-      align-items: center;
-      gap: 13px;
-      padding: 12px 20px;
-      border: 1px solid rgba(120,56,62,.42);
-      background: transparent;
-      color: var(--wine);
-      font-size: 11px;
-      letter-spacing: .18em;
-      cursor: pointer;
-      transition: .25s ease;
+      margin-top:27px;
+      display:inline-flex;
+      align-items:center;
+      gap:13px;
+      padding:12px 20px;
+      border:1px solid rgba(120,56,62,.42);
+      background:transparent;
+      color:var(--wine);
+      font-size:11px;
+      letter-spacing:.18em;
+      cursor:pointer;
+      transition:.25s ease;
     }
 
     .open-btn:hover {
-      color: #fff;
-      background: var(--wine);
-      transform: translateY(-2px);
+      color:#fff;
+      background:var(--wine);
+      transform:translateY(-2px);
     }
 
-    .open-btn span {
-      font-size: 16px;
+    .open-btn span { font-size:16px; }
+
+    /* =====================================================
+       第二页：婚纱照主视觉
+       照片占主体，文字只保留一句短寄语
+       ===================================================== */
+
+    .story-page-inner {
+      padding:20px 32px 22px;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
     }
 
-    .center-page {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .story-page-inner .page-index {
+      flex-shrink:0;
     }
 
     .story-layout {
-      display: grid;
-      flex: 1;
-      grid-template-columns: minmax(0, 1fr) minmax(280px, .95fr);
-      align-items: center;
-      justify-content: center;
-      gap: clamp(22px, 4vw, 52px);
-      min-height: 0;
-      padding: 10px 2%;
+      flex:1;
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:13px;
+      padding:10px 0 0;
+    }
+
+    .story-photo-frame {
+      position:relative;
+      width:min(100%,520px);
+      padding:9px;
+      margin:0 auto;
+      flex:1 1 auto;
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:rgba(255,255,255,.8);
+      border:1px solid rgba(173,145,97,.62);
+      box-shadow:0 17px 36px rgba(62,45,32,.11);
+      transform:rotate(.5deg);
+    }
+
+    .story-photo-frame::before {
+      content:"";
+      position:absolute;
+      inset:5px;
+      border:1px solid rgba(173,145,97,.22);
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .story-photo {
+      display:block;
+      width:100%;
+      height:100%;
+      min-height:0;
+      max-height:570px;
+      object-fit:contain;
+      object-position:center;
+      background:#eee8df;
+      opacity:0;
+      transition:opacity .3s ease;
+    }
+
+    .story-photo.is-loaded { opacity:1; }
+
+    .story-photo.is-error {
+      opacity:1;
+      padding:20px;
+      color:var(--wine);
+      font-size:13px;
+    }
+
+    .photo-caption {
+      display:flex;
+      flex-shrink:0;
+      justify-content:space-between;
+      color:var(--muted);
+      font:9px Georgia,serif;
+      letter-spacing:.16em;
+      padding:10px 3px 1px;
     }
 
     .story-text {
-      width: min(100%, 520px);
-      margin: auto;
-      text-align: center;
-      padding: 18px 10px;
+      flex-shrink:0;
+      text-align:center;
+      padding:0 8px 3px;
     }
 
     .story-quote {
-      color: var(--wine-deep);
-      font: 400 clamp(28px, 4vw, 43px)/1.8 var(--serif);
-      letter-spacing: .18em;
+      color:var(--wine-deep);
+      font:400 clamp(17px,2.2vw,22px) var(--serif);
+      letter-spacing:.28em;
     }
 
-    .story-body {
-      max-width: 400px;
-      margin: 20px auto 0;
-      color: #71665a;
-      font: 14px/2.2 var(--serif);
-      letter-spacing: .09em;
+    /* 第二页专属布局，让照片尽可能大 */
+    [data-page="1"] .page-inner {
+      padding:20px 32px 22px;
     }
 
-    .story-sign {
-      margin-top: 27px;
-      color: var(--gold);
-      font: italic 13px Georgia, serif;
-      letter-spacing: .22em;
+    [data-page="1"] .story-layout {
+      gap:10px;
+    }
+
+    [data-page="1"] .story-photo-frame {
+      width:min(100%,520px);
+      max-height:calc(100% - 70px);
+    }
+
+    [data-page="1"] .story-photo {
+      max-height:570px;
+    }
+
+    .center-page {
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
     }
 
     .section-heading {
-      text-align: center;
-      margin: 4px 0 0;
+      text-align:center;
+      margin:4px 0 0;
     }
 
     .section-heading h2 {
-      color: var(--wine-deep);
-      font: 400 clamp(28px, 4vw, 39px) var(--serif);
-      letter-spacing: .28em;
-      margin: 14px 0 0;
+      color:var(--wine-deep);
+      font:400 clamp(28px,4vw,39px) var(--serif);
+      letter-spacing:.28em;
+      margin:14px 0 0;
     }
 
     .section-heading p {
-      color: var(--muted);
-      font: 13px var(--serif);
-      letter-spacing: .12em;
-      margin: 12px 0 0;
+      color:var(--muted);
+      font:13px var(--serif);
+      letter-spacing:.12em;
+      margin:12px 0 0;
     }
 
     .countdown {
-      display: flex;
-      justify-content: center;
-      gap: clamp(9px, 2.5vw, 25px);
-      margin: 28px 0 30px;
+      display:flex;
+      justify-content:center;
+      gap:clamp(9px,2.5vw,25px);
+      margin:28px 0 30px;
     }
 
     .count-unit {
-      min-width: 65px;
-      padding: 12px 13px 10px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.42);
-      text-align: center;
+      min-width:65px;
+      padding:12px 13px 10px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.42);
+      text-align:center;
     }
 
     .count-number {
-      color: var(--wine);
-      display: block;
-      font: 27px Georgia, serif;
+      color:var(--wine);
+      display:block;
+      font:27px Georgia,serif;
     }
 
     .count-label {
-      color: var(--muted);
-      display: block;
-      font-size: 9px;
-      letter-spacing: .15em;
-      margin-top: 5px;
+      color:var(--muted);
+      display:block;
+      font-size:9px;
+      letter-spacing:.15em;
+      margin-top:5px;
     }
 
     .schedule {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 16px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      margin-top:16px;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
     }
 
     .schedule-item {
-      min-height: 116px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
+      min-height:116px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      text-align:center;
     }
 
     .schedule-item + .schedule-item {
-      border-left: 1px solid var(--line);
+      border-left:1px solid var(--line);
     }
 
     .schedule-time {
-      color: var(--wine);
-      font: 28px Georgia, serif;
+      color:var(--wine);
+      font:28px Georgia,serif;
     }
 
     .schedule-desc {
-      color: #6d6258;
-      font: 13px var(--serif);
-      letter-spacing: .15em;
+      color:#6d6258;
+      font:13px var(--serif);
+      letter-spacing:.15em;
     }
 
     .schedule-note {
-      text-align: center;
-      color: var(--muted);
-      font: 12px var(--serif);
-      letter-spacing: .12em;
-      margin-top: 22px;
+      text-align:center;
+      color:var(--muted);
+      font:12px var(--serif);
+      letter-spacing:.12em;
+      margin-top:22px;
     }
 
     .venue-layout {
-      display: grid;
-      grid-template-columns: .85fr 1.15fr;
-      align-items: stretch;
-      gap: 34px;
-      margin-top: 38px;
+      display:grid;
+      grid-template-columns:.85fr 1.15fr;
+      align-items:stretch;
+      gap:34px;
+      margin-top:38px;
     }
 
     .venue-emblem {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-height: 240px;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(255,255,255,.7), rgba(238,229,215,.6));
-      text-align: center;
-      padding: 24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      min-height:240px;
+      border:1px solid var(--line);
+      background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(238,229,215,.6));
+      text-align:center;
+      padding:24px;
     }
 
     .venue-emblem .seal {
-      width: 62px;
-      height: 62px;
-      border: 1px solid var(--gold);
-      color: var(--wine);
-      display: grid;
-      place-items: center;
-      font: 28px var(--serif);
-      transform: rotate(45deg);
-      margin-bottom: 26px;
+      width:62px;
+      height:62px;
+      border:1px solid var(--gold);
+      color:var(--wine);
+      display:grid;
+      place-items:center;
+      font:28px var(--serif);
+      transform:rotate(45deg);
+      margin-bottom:26px;
     }
 
-    .venue-emblem .seal span {
-      transform: rotate(-45deg);
-    }
+    .venue-emblem .seal span { transform:rotate(-45deg); }
 
     .venue-name {
-      color: var(--wine-deep);
-      font: 24px/1.6 var(--serif);
-      letter-spacing: .1em;
+      color:var(--wine-deep);
+      font:24px/1.6 var(--serif);
+      letter-spacing:.1em;
     }
 
     .venue-sub {
-      color: var(--muted);
-      font: 12px/1.9 var(--serif);
-      margin-top: 4px;
+      color:var(--muted);
+      font:12px/1.9 var(--serif);
+      margin-top:4px;
     }
 
     .venue-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 13px;
-      padding: 25px 28px;
-      border-left: 1px solid var(--line);
-      color: #655a50;
-      font: 14px/2 var(--serif);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:13px;
+      padding:25px 28px;
+      border-left:1px solid var(--line);
+      color:#655a50;
+      font:14px/2 var(--serif);
     }
 
     .venue-info strong {
-      color: var(--wine);
-      font-weight: 500;
+      color:var(--wine);
+      font-weight:500;
     }
 
     .tip-card {
-      margin-top: 26px;
-      padding: 16px 20px;
-      background: rgba(173,145,97,.09);
-      border-left: 2px solid var(--gold);
-      color: #74685c;
-      font: 13px/1.9 var(--serif);
-      letter-spacing: .04em;
+      margin-top:26px;
+      padding:16px 20px;
+      background:rgba(173,145,97,.09);
+      border-left:2px solid var(--gold);
+      color:#74685c;
+      font:13px/1.9 var(--serif);
+      letter-spacing:.04em;
     }
 
     .closing-content {
-      min-height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 24px 0;
+      min-height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:24px 0;
     }
 
     .big-seal {
-      width: 82px;
-      height: 82px;
-      border: 1px solid rgba(120,56,62,.5);
-      color: var(--wine);
-      display: grid;
-      place-items: center;
-      font: 38px var(--serif);
-      transform: rotate(45deg);
-      margin-bottom: 42px;
+      width:82px;
+      height:82px;
+      border:1px solid rgba(120,56,62,.5);
+      color:var(--wine);
+      display:grid;
+      place-items:center;
+      font:38px var(--serif);
+      transform:rotate(45deg);
+      margin-bottom:42px;
       box-shadow:
         0 0 0 6px rgba(173,145,97,.08),
         0 0 0 12px rgba(173,145,97,.05);
     }
 
-    .big-seal span {
-      transform: rotate(-45deg);
-    }
+    .big-seal span { transform:rotate(-45deg); }
 
     .closing-title {
-      color: var(--wine-deep);
-      font: 400 clamp(36px, 5vw, 54px)/1.7 var(--serif);
-      letter-spacing: .22em;
+      color:var(--wine-deep);
+      font:400 clamp(36px,5vw,54px)/1.7 var(--serif);
+      letter-spacing:.22em;
     }
 
     .closing-sub {
-      color: var(--gold);
-      font: italic 11px Georgia, serif;
-      letter-spacing: .3em;
-      margin-top: 15px;
+      color:var(--gold);
+      font:italic 11px Georgia,serif;
+      letter-spacing:.3em;
+      margin-top:15px;
     }
 
     .closing-names {
-      color: var(--wine);
-      font: 21px var(--serif);
-      letter-spacing: .2em;
-      margin-top: 35px;
+      color:var(--wine);
+      font:21px var(--serif);
+      letter-spacing:.2em;
+      margin-top:35px;
     }
 
     .closing-date {
-      color: var(--muted);
-      font: 11px Georgia, serif;
-      letter-spacing: .24em;
-      margin-top: 13px;
+      color:var(--muted);
+      font:11px Georgia,serif;
+      letter-spacing:.24em;
+      margin-top:13px;
     }
 
     .heart-stamp {
-      color: #b77c78;
-      font-size: 24px;
-      margin-top: 31px;
-      animation: heartBeat 1.5s ease-in-out infinite;
+      color:#b77c78;
+      font-size:24px;
+      margin-top:31px;
+      animation:heartBeat 1.5s ease-in-out infinite;
     }
 
     @keyframes heartBeat {
-      0%,100% { transform: scale(1); }
-      14% { transform: scale(1.18); }
-      28% { transform: scale(1); }
-      42% { transform: scale(1.12); }
+      0%,100% { transform:scale(1); }
+      14% { transform:scale(1.18); }
+      28% { transform:scale(1); }
+      42% { transform:scale(1.12); }
     }
 
     .page-controls {
-      width: min(1100px, calc(100% - 44px));
-      margin: 17px auto 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      width:min(1100px,calc(100% - 44px));
+      margin:17px auto 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
     }
 
     .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      border: 1px solid rgba(120,56,62,.36);
-      background: rgba(251,248,242,.68);
-      color: var(--wine);
-      padding: 10px 16px;
-      font-size: 10px;
-      letter-spacing: .12em;
-      cursor: pointer;
-      transition: .25s;
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      border:1px solid rgba(120,56,62,.36);
+      background:rgba(251,248,242,.68);
+      color:var(--wine);
+      padding:10px 16px;
+      font-size:10px;
+      letter-spacing:.12em;
+      cursor:pointer;
+      transition:.25s;
     }
 
     .nav-btn:hover:not(:disabled) {
-      background: var(--wine);
-      color: #fff;
+      background:var(--wine);
+      color:#fff;
     }
 
     .nav-btn:disabled {
-      opacity: .35;
-      cursor: default;
+      opacity:.35;
+      cursor:default;
     }
 
     .page-progress {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display:flex;
+      align-items:center;
+      gap:8px;
     }
 
     .progress-dot {
-      width: 6px;
-      height: 6px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-      transition: .25s;
+      width:6px;
+      height:6px;
+      border:1px solid var(--gold);
+      border-radius:50%;
+      background:transparent;
+      padding:0;
+      cursor:pointer;
+      transition:.25s;
     }
 
     .progress-dot.active {
-      width: 22px;
-      border-radius: 8px;
-      background: var(--wine);
-      border-color: var(--wine);
+      width:22px;
+      border-radius:8px;
+      background:var(--wine);
+      border-color:var(--wine);
     }
 
     .page-counter {
-      color: var(--muted);
-      font: 10px Georgia, serif;
-      letter-spacing: .16em;
-      min-width: 42px;
-      text-align: right;
+      color:var(--muted);
+      font:10px Georgia,serif;
+      letter-spacing:.16em;
+      min-width:42px;
+      text-align:right;
     }
 
     .bottom-note {
-      position: relative;
-      z-index: 3;
-      color: #8e8276;
-      font: 10px var(--serif);
-      letter-spacing: .2em;
-      text-align: center;
-      padding: 10px 20px 30px;
+      position:relative;
+      z-index:3;
+      color:#8e8276;
+      font:10px var(--serif);
+      letter-spacing:.2em;
+      text-align:center;
+      padding:10px 20px 30px;
     }
 
     .music-btn {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 30;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(120,56,62,.38);
-      color: var(--wine);
-      background: rgba(251,248,242,.9);
-      font-size: 17px;
-      cursor: pointer;
-      box-shadow: 0 5px 20px rgba(48,42,38,.1);
+      position:fixed;
+      right:22px;
+      bottom:22px;
+      z-index:30;
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      border:1px solid rgba(120,56,62,.38);
+      color:var(--wine);
+      background:rgba(251,248,242,.9);
+      font-size:17px;
+      cursor:pointer;
+      box-shadow:0 5px 20px rgba(48,42,38,.1);
     }
 
-    .music-btn.is-playing {
-      animation: gentle-spin 7s linear infinite;
-    }
+    .music-btn.is-playing { animation:gentle-spin 7s linear infinite; }
 
     @keyframes gentle-spin {
-      to { transform: rotate(360deg); }
+      to { transform:rotate(360deg); }
     }
 
-    .hearts, .petals, .sparkles {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 2;
+    .hearts,.petals,.sparkles {
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:2;
     }
 
     .float-heart {
-      position: absolute;
-      bottom: -35px;
-      color: rgba(151,72,79,.55);
-      font-size: var(--size,16px);
-      animation: float-heart var(--duration,12s) linear infinite;
-      animation-delay: var(--delay,0s);
-      text-shadow: 0 2px 5px rgba(120,56,62,.12);
+      position:absolute;
+      bottom:-35px;
+      color:rgba(151,72,79,.55);
+      font-size:var(--size,16px);
+      animation:float-heart var(--duration,12s) linear infinite;
+      animation-delay:var(--delay,0s);
+      text-shadow:0 2px 5px rgba(120,56,62,.12);
     }
 
     @keyframes float-heart {
-      0% {
-        transform: translate3d(0,0,0) rotate(0);
-        opacity: 0;
-      }
-      12% { opacity: .72; }
-      86% { opacity: .45; }
+      0% { transform:translate3d(0,0,0) rotate(0); opacity:0; }
+      12% { opacity:.72; }
+      86% { opacity:.45; }
       100% {
-        transform: translate3d(var(--drift,35px),-110vh,0) rotate(35deg);
-        opacity: 0;
+        transform:translate3d(var(--drift,35px),-110vh,0) rotate(35deg);
+        opacity:0;
       }
     }
 
     .petal {
-      position: absolute;
-      top: -25px;
-      width: var(--size,10px);
-      height: calc(var(--size,10px) * 1.45);
-      border-radius: 90% 5% 90% 5%;
-      background: linear-gradient(145deg, rgba(226,190,177,.8), rgba(169,91,99,.56));
-      animation: petal-fall var(--duration,14s) linear infinite;
-      animation-delay: var(--delay,0s);
-      box-shadow: 0 2px 6px rgba(116,58,61,.08);
+      position:absolute;
+      top:-25px;
+      width:var(--size,10px);
+      height:calc(var(--size,10px) * 1.45);
+      border-radius:90% 5% 90% 5%;
+      background:linear-gradient(145deg,rgba(226,190,177,.8),rgba(169,91,99,.56));
+      animation:petal-fall var(--duration,14s) linear infinite;
+      animation-delay:var(--delay,0s);
+      box-shadow:0 2px 6px rgba(116,58,61,.08);
     }
 
     @keyframes petal-fall {
-      0% {
-        transform: translate3d(0,-5vh,0) rotate(0);
-        opacity: 0;
-      }
-      10% { opacity: .75; }
+      0% { transform:translate3d(0,-5vh,0) rotate(0); opacity:0; }
+      10% { opacity:.75; }
       100% {
-        transform: translate3d(var(--drift,110px),110vh,0) rotate(560deg);
-        opacity: 0;
+        transform:translate3d(var(--drift,110px),110vh,0) rotate(560deg);
+        opacity:0;
       }
     }
 
     .sparkle {
-      position: absolute;
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: rgba(173,145,97,.8);
-      box-shadow: 0 0 9px 2px rgba(173,145,97,.22);
-      animation: twinkle var(--duration,3s) ease-in-out infinite alternate;
-      animation-delay: var(--delay,0s);
+      position:absolute;
+      width:3px;
+      height:3px;
+      border-radius:50%;
+      background:rgba(173,145,97,.8);
+      box-shadow:0 0 9px 2px rgba(173,145,97,.22);
+      animation:twinkle var(--duration,3s) ease-in-out infinite alternate;
+      animation-delay:var(--delay,0s);
     }
 
     @keyframes twinkle {
-      from {
-        opacity: .12;
-        transform: scale(.7);
-      }
-      to {
-        opacity: .8;
-        transform: scale(1.5);
-      }
+      from { opacity:.12; transform:scale(.7); }
+      to { opacity:.8; transform:scale(1.5); }
     }
 
     .tab-hidden .ambient::before,
@@ -913,358 +858,246 @@
     .tab-hidden .petal,
     .tab-hidden .sparkle,
     .tab-hidden .heart-stamp {
-      animation-play-state: paused !important;
+      animation-play-state:paused !important;
     }
 
     .burst-heart {
-      position: fixed;
-      z-index: 40;
-      pointer-events: none;
-      color: #a65b63;
-      font-size: 18px;
-      animation: burst .9s ease-out forwards;
+      position:fixed;
+      z-index:40;
+      pointer-events:none;
+      color:#a65b63;
+      font-size:18px;
+      animation:burst .9s ease-out forwards;
     }
 
     @keyframes burst {
       from {
-        opacity: .95;
-        transform: translate(0,0) scale(.65) rotate(0);
+        opacity:.95;
+        transform:translate(0,0) scale(.65) rotate(0);
       }
       to {
-        opacity: 0;
-        transform: translate(var(--x),var(--y)) scale(1.3) rotate(var(--r));
+        opacity:0;
+        transform:translate(var(--x),var(--y)) scale(1.3) rotate(var(--r));
       }
     }
 
-    /* 手机和平板 */
-    @media (max-width: 760px) {
-      .ambient::before,
-      .ambient::after {
-        animation-duration: 30s;
-        opacity: .45;
+    /* 手机和平板：第二页照片尽量铺满 */
+    @media (max-width:760px) {
+      .ambient::before,.ambient::after {
+        animation-duration:30s;
+        opacity:.45;
       }
 
       .topbar {
-        width: calc(100% - 34px);
-        height: 58px;
-        font-size: 8px;
-        letter-spacing: .16em;
+        width:calc(100% - 34px);
+        height:58px;
+        font-size:8px;
+        letter-spacing:.16em;
       }
 
-      .book-wrap,
-      .page-controls {
-        width: calc(100% - 22px);
+      .book-wrap,.page-controls {
+        width:calc(100% - 22px);
       }
 
       .book {
-        height: min(76svh, 720px);
-        min-height: 640px;
+        height:min(86svh,820px);
+        min-height:650px;
       }
 
-      .page {
-        border-radius: 3px 9px 9px 3px;
-      }
-
-      .page::before {
-        inset: 8px;
-      }
+      .page { border-radius:3px 9px 9px 3px; }
+      .page::before { inset:8px; }
 
       .page-inner {
-        padding: 27px 26px 32px;
+        padding:27px 26px 32px;
       }
 
       .cover-layout {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        align-content: start;
-        padding: 15px 2% 8px;
+        grid-template-columns:1fr;
+        gap:18px;
+        align-content:start;
+        padding:34px 2% 25px;
       }
 
-      .cover-copy {
-        text-align: center;
-      }
-
-      .kicker {
-        font-size: 9px;
-      }
+      .cover-copy { text-align:center; }
+      .kicker { font-size:9px; }
 
       .display-title {
-        font-size: clamp(35px, 10vw, 49px);
-        margin-top: 15px;
+        font-size:clamp(35px,10vw,49px);
+        margin-top:15px;
       }
 
-      .sub-en {
-        font-size: 9px;
-      }
+      .sub-en { font-size:9px; }
 
       .names {
-        justify-content: center;
-        margin-top: 20px;
-        font-size: clamp(23px, 6.7vw, 30px);
-        gap: 12px;
+        justify-content:center;
+        margin-top:20px;
+        font-size:clamp(23px,6.7vw,30px);
+        gap:12px;
       }
 
-      .gold-rule {
-        margin: 17px auto;
-      }
-
-      .small-copy {
-        font-size: 13px;
-        line-height: 1.9;
-      }
+      .gold-rule { margin:17px auto; }
+      .small-copy { font-size:13px; line-height:1.9; }
 
       .date-row {
-        justify-content: center;
-        margin-top: 18px;
-        gap: 12px;
+        justify-content:center;
+        margin-top:18px;
+        gap:12px;
       }
 
-      .date-main {
-        font-size: clamp(29px, 8vw, 37px);
+      .date-main { font-size:clamp(29px,8vw,37px); }
+      .date-lunar { font-size:10px; text-align:left; }
+      .location-line { margin-top:15px; font-size:9px; }
+      .cover-copy .open-btn { margin-top:31px; }
+
+      /* 第二页专用：减小上下留白，把空间留给照片 */
+      [data-page="1"] .page-inner {
+        padding:15px 14px 17px;
       }
 
-      .date-lunar {
-        font-size: 10px;
-        text-align: left;
+      [data-page="1"] .page-index {
+        padding-bottom:10px;
       }
 
-      .location-line {
-        margin-top: 15px;
-        font-size: 9px;
+      [data-page="1"] .story-layout {
+        gap:8px;
+        padding:8px 0 0;
       }
 
-      .cover-layout {
-        padding-top: 34px;
-        padding-bottom: 25px;
+      [data-page="1"] .story-photo-frame {
+        width:min(96%,480px);
+        max-height:calc(100% - 52px);
+        padding:7px;
       }
 
-      .cover-copy .open-btn {
-        margin-top: 31px;
+      [data-page="1"] .story-photo {
+        max-height:min(63svh,560px);
       }
 
-      /* 手机上照片放在第二页上方，尺寸明显加大 */
-      .story-layout {
-        grid-template-columns: 1fr;
-        flex: 1;
-        gap: 16px;
-        justify-content: center;
-        align-content: start;
-        padding: 14px 2% 20px;
+      [data-page="1"] .photo-caption {
+        font-size:7px;
+        padding-top:7px;
       }
 
-      .story-photo-frame {
-        order: -1;
-        width: min(76%, 290px);
-        max-width: 290px;
-        padding: 7px;
+      [data-page="1"] .story-quote {
+        font-size:17px;
+        letter-spacing:.2em;
       }
 
-      .story-photo {
-        max-height: min(44svh, 355px);
-      }
-
-      .photo-caption {
-        font-size: 7px;
-        padding-top: 8px;
-        letter-spacing: .1em;
-      }
-
-      .story-text {
-        padding: 2px 8px 10px;
-      }
-
-      .story-text .ornament {
-        margin: 9px 0;
-        justify-content: center;
-      }
-
-      .story-quote {
-        font-size: clamp(24px, 6.7vw, 33px);
-        line-height: 1.55;
-      }
-
-      .story-body {
-        font-size: 11px;
-        line-height: 1.85;
-        margin-top: 8px;
-      }
-
-      .story-sign {
-        margin-top: 10px;
-        font-size: 10px;
-      }
-
-      .section-heading h2 {
-        font-size: 27px;
-      }
-
-      .section-heading p {
-        font-size: 11px;
-      }
+      .section-heading h2 { font-size:27px; }
+      .section-heading p { font-size:11px; }
 
       .countdown {
-        gap: 7px;
-        margin: 22px 0;
+        gap:7px;
+        margin:22px 0;
       }
 
       .count-unit {
-        min-width: 0;
-        flex: 1;
-        padding: 10px 4px 8px;
+        min-width:0;
+        flex:1;
+        padding:10px 4px 8px;
       }
 
-      .count-number {
-        font-size: 23px;
-      }
-
-      .count-label {
-        font-size: 8px;
-      }
+      .count-number { font-size:23px; }
+      .count-label { font-size:8px; }
 
       .schedule-item {
-        min-height: 100px;
-        gap: 8px;
+        min-height:100px;
+        gap:8px;
       }
 
-      .schedule-time {
-        font-size: 23px;
-      }
-
-      .schedule-desc {
-        font-size: 10px;
-        letter-spacing: .08em;
-      }
+      .schedule-time { font-size:23px; }
+      .schedule-desc { font-size:10px; letter-spacing:.08em; }
 
       .venue-layout {
-        grid-template-columns: 1fr;
-        gap: 17px;
-        margin-top: 25px;
+        grid-template-columns:1fr;
+        gap:17px;
+        margin-top:25px;
       }
 
       .venue-emblem {
-        min-height: 145px;
-        padding: 15px;
+        min-height:145px;
+        padding:15px;
       }
 
       .venue-emblem .seal {
-        width: 42px;
-        height: 42px;
-        font-size: 21px;
-        margin-bottom: 17px;
+        width:42px;
+        height:42px;
+        font-size:21px;
+        margin-bottom:17px;
       }
 
-      .venue-name {
-        font-size: 21px;
-      }
+      .venue-name { font-size:21px; }
 
       .venue-info {
-        padding: 17px 4px 0;
-        border-left: 0;
-        border-top: 1px solid var(--line);
-        font-size: 12px;
-        gap: 8px;
+        padding:17px 4px 0;
+        border-left:0;
+        border-top:1px solid var(--line);
+        font-size:12px;
+        gap:8px;
       }
 
       .tip-card {
-        margin-top: 17px;
-        padding: 12px 14px;
-        font-size: 11px;
+        margin-top:17px;
+        padding:12px 14px;
+        font-size:11px;
       }
 
       .big-seal {
-        width: 65px;
-        height: 65px;
-        font-size: 30px;
-        margin-bottom: 34px;
+        width:65px;
+        height:65px;
+        font-size:30px;
+        margin-bottom:34px;
       }
 
-      .closing-title {
-        font-size: 34px;
-      }
-
-      .closing-names {
-        font-size: 18px;
-      }
+      .closing-title { font-size:34px; }
+      .closing-names { font-size:18px; }
 
       .nav-btn {
-        padding: 9px 11px;
-        font-size: 9px;
+        padding:9px 11px;
+        font-size:9px;
       }
 
-      .page-controls {
-        gap: 7px;
-      }
-
-      .page-progress {
-        gap: 5px;
-      }
-
-      .progress-dot {
-        width: 5px;
-        height: 5px;
-      }
-
-      .progress-dot.active {
-        width: 17px;
-      }
-
-      .page-counter {
-        min-width: 34px;
-        font-size: 9px;
-      }
+      .page-controls { gap:7px; }
+      .page-progress { gap:5px; }
+      .progress-dot { width:5px; height:5px; }
+      .progress-dot.active { width:17px; }
+      .page-counter { min-width:34px; font-size:9px; }
     }
 
-    @media (max-width: 390px) {
-      .book {
-        min-height: 660px;
-      }
-
+    @media (max-width:390px) {
       .page-inner {
-        padding-left: 21px;
-        padding-right: 21px;
+        padding-left:21px;
+        padding-right:21px;
       }
 
-      .cover-layout {
-        gap: 15px;
+      .cover-layout { gap:15px; }
+
+      [data-page="1"] .page-inner {
+        padding-left:10px;
+        padding-right:10px;
       }
 
-      .story-photo-frame {
-        width: min(78%, 260px);
+      [data-page="1"] .story-photo-frame {
+        width:98%;
       }
 
-      .story-photo {
-        max-height: 310px;
+      [data-page="1"] .story-photo {
+        max-height:min(61svh,500px);
       }
 
-      .story-body {
-        font-size: 10px;
-      }
-
-      .schedule-time {
-        font-size: 20px;
-      }
-
-      .schedule-desc {
-        font-size: 9px;
-      }
-
-      .venue-info {
-        font-size: 11px;
-      }
-
-      .nav-btn span {
-        display: none;
-      }
+      .story-body { font-size:10px; }
+      .schedule-time { font-size:20px; }
+      .schedule-desc { font-size:9px; }
+      .venue-info { font-size:11px; }
+      .nav-btn span { display:none; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
       }
     }
   </style>
@@ -1335,45 +1168,36 @@
           </div>
         </section>
 
-        <!-- PAGE 2 / LOVE -->
-        <section class="page is-hidden" data-page="1" style="z-index:4" aria-label="相伴一生">
-          <div class="page-inner center-page">
+        <!-- PAGE 2 / PHOTO -->
+        <section class="page is-hidden" data-page="1" style="z-index:4" aria-label="新人婚纱照">
+          <div class="page-inner story-page-inner">
             <div class="page-index">
               <span>THE STORY OF US</span>
               <span>02 / 05</span>
             </div>
 
             <div class="story-layout">
-              <div class="story-text">
-                <div class="kicker">Together, With Love</div>
-                <div class="ornament">✧</div>
-                <div class="story-quote">
-                  此后山高水长<br>
-                  皆有人同行
-                </div>
-                <p class="story-body">
-                  从相遇到相知，从心动到相守。<br>
-                  人生的许多美好，都因有你而有了归处。<br>
-                  诚邀亲朋好友，见证我们人生新的篇章。
-                </p>
-                <div class="story-sign">A NEW CHAPTER BEGINS</div>
-              </div>
-
               <figure class="story-photo-frame">
                 <img
                   class="story-photo"
                   id="storyPhoto"
-                  data-src="./1.png"
+                  src="./1.png"
                   width="592"
                   height="738"
+                  loading="eager"
                   decoding="async"
-                  fetchpriority="low"
+                  fetchpriority="high"
                   alt="朱义奇与李珍婚纱照">
+
                 <figcaption class="photo-caption">
                   <span>ZHU YIQI</span>
                   <span>LI ZHEN</span>
                 </figcaption>
               </figure>
+
+              <div class="story-text">
+                <div class="story-quote">往后余生 · 皆是你</div>
+              </div>
             </div>
           </div>
         </section>
@@ -1471,7 +1295,7 @@
         <section class="page is-hidden" data-page="4" style="z-index:1" aria-label="请柬落款">
           <div class="page-inner">
             <div class="page-index">
-              <span>WITH LOVE & GRATITUDE</span>
+              <span>WITH LOVE &amp; GRATITUDE</span>
               <span>05 / 05</span>
             </div>
 
@@ -1483,7 +1307,6 @@
                 共赴良辰
               </div>
               <div class="closing-sub">MAY LOVE BE WITH US, ALWAYS</div>
-              <div class="ornament">♡</div>
               <div class="closing-names">朱义奇 · 李珍 敬邀</div>
               <div class="closing-date">2027.01.02 · 吉安</div>
               <div class="heart-stamp">♥</div>
@@ -1548,69 +1371,50 @@
 
       const TURN_MS = reduceMotion ? 30 : 940;
 
-      // ==========================================================
-      // 图片加载优化
-      // 图片仍然使用仓库中的 ./1.png，不使用 Base64。
-      // 首页渲染后，在浏览器空闲时提前下载和解码。
-      // ==========================================================
+      // =====================================================
+      // 图片加载：1.png 在页面初始加载阶段提前下载。
+      // 先下载，再解码，翻到第二页时尽量直接显示。
+      // =====================================================
 
       const storyPhoto = document.getElementById('storyPhoto');
-      let storyPhotoRequested = false;
 
-      function loadStoryPhoto(priority = 'low') {
+      function prepareStoryPhoto() {
         if (!storyPhoto) return;
 
-        // 如果已经开始请求，只提高优先级，不重复请求。
-        if (storyPhotoRequested) {
-          try {
-            storyPhoto.fetchPriority = priority;
-          } catch (e) {}
-          return;
-        }
-
-        storyPhotoRequested = true;
-
-        storyPhoto.fetchPriority = priority;
+        const showImage = () => {
+          storyPhoto.classList.add('is-loaded');
+        };
 
         storyPhoto.addEventListener('load', async () => {
           try {
             if (typeof storyPhoto.decode === 'function') {
               await storyPhoto.decode();
             }
-          } catch (e) {}
+          } catch (e) {
+            // 图片已加载但浏览器不支持解码接口时，仍然显示。
+          }
 
-          storyPhoto.classList.add('is-loaded');
+          showImage();
         }, { once: true });
 
         storyPhoto.addEventListener('error', () => {
           storyPhoto.alt =
-            '婚纱照加载失败，请确认 1.png 与 index.html 位于同一目录';
+            '婚纱照加载失败，请确认 1.png 与 index.html 在同一目录';
 
           storyPhoto.classList.add('is-error');
         }, { once: true });
 
-        // 真正开始请求图片。
-        storyPhoto.src = storyPhoto.dataset.src;
-      }
-
-      // 页面初次显示后，在空闲时后台加载图片。
-      // 不阻塞首页文字、样式和翻页按钮的显示。
-      function schedulePhotoPreload() {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(
-            () => loadStoryPhoto('low'),
-            { timeout: 1200 }
-          );
-        } else {
-          window.setTimeout(() => loadStoryPhoto('low'), 500);
+        // 图片可能在 load 监听器注册前就已进入缓存。
+        if (storyPhoto.complete && storyPhoto.naturalWidth > 0) {
+          if (typeof storyPhoto.decode === 'function') {
+            storyPhoto.decode().then(showImage).catch(showImage);
+          } else {
+            showImage();
+          }
         }
       }
 
-      if (document.readyState === 'complete') {
-        schedulePhotoPreload();
-      } else {
-        window.addEventListener('load', schedulePhotoPreload, { once: true });
-      }
+      prepareStoryPhoto();
 
       function updateControls() {
         prevBtn.disabled = current === 0 || busy;
@@ -1632,14 +1436,8 @@
         const page = pages[current];
         const nextPage = pages[current + 1];
 
-        // 翻到第二页时提高图片加载优先级。
-        if (Number(nextPage.dataset.page) === 1) {
-          loadStoryPhoto('high');
-        }
-
-        // 先显示下一页，避免翻页时出现空白。
+        // 必须先显示下一页，防止翻页时空白。
         nextPage.classList.remove('is-hidden');
-
         page.classList.add('is-turned');
 
         updateControls();
@@ -1723,27 +1521,6 @@
         el.addEventListener('click', turnNext);
       });
 
-      // 用户准备翻页时，立即提高图片请求优先级。
-      const preloadTriggers = [
-        nextBtn,
-        ...document.querySelectorAll('[data-next]'),
-        ...document.querySelectorAll('[data-goto="1"]')
-      ];
-
-      preloadTriggers.forEach(el => {
-        el.addEventListener(
-          'pointerenter',
-          () => loadStoryPhoto('high'),
-          { once: true }
-        );
-
-        el.addEventListener(
-          'touchstart',
-          () => loadStoryPhoto('high'),
-          { once: true, passive: true }
-        );
-      });
-
       document.querySelectorAll('[data-restart]').forEach(el => {
         el.addEventListener('click', () => goTo(0));
       });
@@ -1754,6 +1531,7 @@
         });
       });
 
+      // 键盘左右键翻页。
       document.addEventListener('keydown', e => {
         if (e.key === 'ArrowRight' || e.key === 'PageDown') {
           e.preventDefault();
@@ -1789,13 +1567,7 @@
           Math.abs(dx) > 65 &&
           Math.abs(dx) > Math.abs(dy) * 1.25
         ) {
-          if (dx < 0) {
-            // 准备向第二页翻页时先加载照片。
-            if (current === 0) loadStoryPhoto('high');
-            turnNext();
-          } else {
-            turnPrev();
-          }
+          dx < 0 ? turnNext() : turnPrev();
         }
       }, { passive: true });
 
@@ -1835,7 +1607,6 @@
       const compactScreen =
         window.matchMedia('(max-width: 760px)').matches;
 
-      // 控制粒子数量，减少手机端动画开销。
       const particleCount = compactScreen
         ? { hearts: 3, petals: 4, sparkles: 5 }
         : { hearts: 5, petals: 6, sparkles: 8 };
@@ -1882,7 +1653,7 @@
         sparkles.appendChild(s);
       }
 
-      // 点击页面时释放少量爱心粒子。
+      // 点击页面时释放爱心粒子。
       document.addEventListener('pointerdown', e => {
         if (e.target.closest('button, .page-controls')) return;
 
@@ -1904,12 +1675,12 @@
         }
       });
 
-      // 浏览器切换到后台时暂停装饰动画。
+      // 切换到后台时暂停装饰动画。
       document.addEventListener('visibilitychange', () => {
         document.body.classList.toggle('tab-hidden', document.hidden);
       });
 
-      // 背景音乐：只有访客主动点击才开始加载和播放。
+      // 背景音乐：只有用户点击后才播放。
       const musicBtn = document.getElementById('musicBtn');
       const bgMusic = document.getElementById('bgMusic');
 
