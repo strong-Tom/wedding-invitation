@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="light" />
   <meta name="description" content="朱义奇与李珍的婚礼邀请函 · 2027年1月2日 · 江西吉安青原山" />
   <title>朱义奇 &amp; 李珍｜婚礼邀请函</title>
+
   <style>
     :root {
       --paper: #f4eee5;
@@ -24,8 +25,13 @@
       --sans: "PingFang SC", "Microsoft YaHei", sans-serif;
     }
 
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
 
     body {
       margin: 0;
@@ -52,7 +58,9 @@
       );
     }
 
-    button { font: inherit; }
+    button {
+      font: inherit;
+    }
 
     .ambient {
       position: fixed;
@@ -124,8 +132,14 @@
       transform: rotate(45deg);
     }
 
-    .brand-mark span { transform: rotate(-45deg); }
-    .topbar-right { text-align: right; line-height: 1.8; }
+    .brand-mark span {
+      transform: rotate(-45deg);
+    }
+
+    .topbar-right {
+      text-align: right;
+      line-height: 1.8;
+    }
 
     .experience {
       position: relative;
@@ -187,9 +201,17 @@
       pointer-events: none;
     }
 
-    .page.is-turned { transform: rotateY(-180deg); }
-    .page.is-turning { will-change: transform; }
-    .page.is-hidden { display: none; }
+    .page.is-turned {
+      transform: rotateY(-180deg);
+    }
+
+    .page.is-turning {
+      will-change: transform;
+    }
+
+    .page.is-hidden {
+      display: none;
+    }
 
     .page-inner {
       position: relative;
@@ -202,7 +224,10 @@
       scrollbar-color: rgba(173,145,97,.45) transparent;
     }
 
-    .page-inner::-webkit-scrollbar { width: 5px; }
+    .page-inner::-webkit-scrollbar {
+      width: 5px;
+    }
+
     .page-inner::-webkit-scrollbar-thumb {
       background: rgba(173,145,97,.4);
       border-radius: 10px;
@@ -331,25 +356,35 @@
       text-align: center;
     }
 
-    .cover-copy .names { justify-content: center; }
+    .cover-copy .names {
+      justify-content: center;
+    }
+
     .cover-copy .gold-rule {
       margin-left: auto;
       margin-right: auto;
     }
 
-    .cover-copy .date-row { justify-content: center; }
-    .cover-copy .open-btn { margin-top: 34px; }
+    .cover-copy .date-row {
+      justify-content: center;
+    }
 
+    .cover-copy .open-btn {
+      margin-top: 34px;
+    }
+
+    /* 第二页照片：电脑端加大 */
     .story-photo-frame {
       margin: 0 auto;
       position: relative;
       align-self: center;
-      width: min(100%, 310px);
+      width: min(100%, 420px);
       padding: 9px;
       background: rgba(255,255,255,.76);
       border: 1px solid rgba(173,145,97,.62);
       box-shadow: 0 17px 36px rgba(62,45,32,.11);
       transform: rotate(1deg);
+      flex-shrink: 0;
     }
 
     .story-photo-frame::before {
@@ -365,15 +400,24 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: 405px;
+      max-height: min(62svh, 500px);
       aspect-ratio: 592 / 738;
       object-fit: contain;
       background: #eee8df;
       opacity: 0;
-      transition: opacity .35s ease;
+      transition: opacity .25s ease;
     }
 
-    .story-photo.is-loaded { opacity: 1; }
+    .story-photo.is-loaded {
+      opacity: 1;
+    }
+
+    .story-photo.is-error {
+      opacity: 1;
+      padding: 20px;
+      color: var(--wine);
+      font-size: 12px;
+    }
 
     .photo-caption {
       display: flex;
@@ -405,7 +449,9 @@
       transform: translateY(-2px);
     }
 
-    .open-btn span { font-size: 16px; }
+    .open-btn span {
+      font-size: 16px;
+    }
 
     .center-page {
       display: flex;
@@ -416,12 +462,12 @@
     .story-layout {
       display: grid;
       flex: 1;
-      grid-template-columns: minmax(0, 1fr) minmax(220px, .78fr);
+      grid-template-columns: minmax(0, 1fr) minmax(280px, .95fr);
       align-items: center;
       justify-content: center;
       gap: clamp(22px, 4vw, 52px);
       min-height: 0;
-      padding: 10px 3%;
+      padding: 10px 2%;
     }
 
     .story-text {
@@ -573,7 +619,9 @@
       margin-bottom: 26px;
     }
 
-    .venue-emblem .seal span { transform: rotate(-45deg); }
+    .venue-emblem .seal span {
+      transform: rotate(-45deg);
+    }
 
     .venue-name {
       color: var(--wine-deep);
@@ -638,7 +686,9 @@
         0 0 0 12px rgba(173,145,97,.05);
     }
 
-    .big-seal span { transform: rotate(-45deg); }
+    .big-seal span {
+      transform: rotate(-45deg);
+    }
 
     .closing-title {
       color: var(--wine-deep);
@@ -772,7 +822,9 @@
       box-shadow: 0 5px 20px rgba(48,42,38,.1);
     }
 
-    .music-btn.is-playing { animation: gentle-spin 7s linear infinite; }
+    .music-btn.is-playing {
+      animation: gentle-spin 7s linear infinite;
+    }
 
     @keyframes gentle-spin {
       to { transform: rotate(360deg); }
@@ -845,8 +897,14 @@
     }
 
     @keyframes twinkle {
-      from { opacity: .12; transform: scale(.7); }
-      to { opacity: .8; transform: scale(1.5); }
+      from {
+        opacity: .12;
+        transform: scale(.7);
+      }
+      to {
+        opacity: .8;
+        transform: scale(1.5);
+      }
     }
 
     .tab-hidden .ambient::before,
@@ -878,6 +936,7 @@
       }
     }
 
+    /* 手机和平板 */
     @media (max-width: 760px) {
       .ambient::before,
       .ambient::after {
@@ -892,7 +951,8 @@
         letter-spacing: .16em;
       }
 
-      .book-wrap, .page-controls {
+      .book-wrap,
+      .page-controls {
         width: calc(100% - 22px);
       }
 
@@ -901,9 +961,17 @@
         min-height: 640px;
       }
 
-      .page { border-radius: 3px 9px 9px 3px; }
-      .page::before { inset: 8px; }
-      .page-inner { padding: 27px 26px 32px; }
+      .page {
+        border-radius: 3px 9px 9px 3px;
+      }
+
+      .page::before {
+        inset: 8px;
+      }
+
+      .page-inner {
+        padding: 27px 26px 32px;
+      }
 
       .cover-layout {
         grid-template-columns: 1fr;
@@ -912,15 +980,22 @@
         padding: 15px 2% 8px;
       }
 
-      .cover-copy { text-align: center; }
-      .kicker { font-size: 9px; }
+      .cover-copy {
+        text-align: center;
+      }
+
+      .kicker {
+        font-size: 9px;
+      }
 
       .display-title {
         font-size: clamp(35px, 10vw, 49px);
         margin-top: 15px;
       }
 
-      .sub-en { font-size: 9px; }
+      .sub-en {
+        font-size: 9px;
+      }
 
       .names {
         justify-content: center;
@@ -929,8 +1004,14 @@
         gap: 12px;
       }
 
-      .gold-rule { margin: 17px auto; }
-      .small-copy { font-size: 13px; line-height: 1.9; }
+      .gold-rule {
+        margin: 17px auto;
+      }
+
+      .small-copy {
+        font-size: 13px;
+        line-height: 1.9;
+      }
 
       .date-row {
         justify-content: center;
@@ -938,33 +1019,49 @@
         gap: 12px;
       }
 
-      .date-main { font-size: clamp(29px, 8vw, 37px); }
-      .date-lunar { font-size: 10px; text-align: left; }
-      .location-line { margin-top: 15px; font-size: 9px; }
+      .date-main {
+        font-size: clamp(29px, 8vw, 37px);
+      }
+
+      .date-lunar {
+        font-size: 10px;
+        text-align: left;
+      }
+
+      .location-line {
+        margin-top: 15px;
+        font-size: 9px;
+      }
 
       .cover-layout {
         padding-top: 34px;
         padding-bottom: 25px;
       }
 
-      .cover-copy .open-btn { margin-top: 31px; }
+      .cover-copy .open-btn {
+        margin-top: 31px;
+      }
 
+      /* 手机上照片放在第二页上方，尺寸明显加大 */
       .story-layout {
         grid-template-columns: 1fr;
         flex: 1;
-        gap: 10px;
+        gap: 16px;
         justify-content: center;
-        align-content: center;
-        padding: 6px 2%;
+        align-content: start;
+        padding: 14px 2% 20px;
       }
 
       .story-photo-frame {
-        width: min(43%, 205px);
-        max-width: 205px;
-        padding: 6px;
+        order: -1;
+        width: min(76%, 290px);
+        max-width: 290px;
+        padding: 7px;
       }
 
-      .story-photo { max-height: 235px; }
+      .story-photo {
+        max-height: min(44svh, 355px);
+      }
 
       .photo-caption {
         font-size: 7px;
@@ -972,7 +1069,9 @@
         letter-spacing: .1em;
       }
 
-      .story-text { padding: 2px 8px; }
+      .story-text {
+        padding: 2px 8px 10px;
+      }
 
       .story-text .ornament {
         margin: 9px 0;
@@ -995,8 +1094,13 @@
         font-size: 10px;
       }
 
-      .section-heading h2 { font-size: 27px; }
-      .section-heading p { font-size: 11px; }
+      .section-heading h2 {
+        font-size: 27px;
+      }
+
+      .section-heading p {
+        font-size: 11px;
+      }
 
       .countdown {
         gap: 7px;
@@ -1009,15 +1113,22 @@
         padding: 10px 4px 8px;
       }
 
-      .count-number { font-size: 23px; }
-      .count-label { font-size: 8px; }
+      .count-number {
+        font-size: 23px;
+      }
+
+      .count-label {
+        font-size: 8px;
+      }
 
       .schedule-item {
         min-height: 100px;
         gap: 8px;
       }
 
-      .schedule-time { font-size: 23px; }
+      .schedule-time {
+        font-size: 23px;
+      }
 
       .schedule-desc {
         font-size: 10px;
@@ -1042,7 +1153,9 @@
         margin-bottom: 17px;
       }
 
-      .venue-name { font-size: 21px; }
+      .venue-name {
+        font-size: 21px;
+      }
 
       .venue-info {
         padding: 17px 4px 0;
@@ -1065,36 +1178,89 @@
         margin-bottom: 34px;
       }
 
-      .closing-title { font-size: 34px; }
-      .closing-names { font-size: 18px; }
+      .closing-title {
+        font-size: 34px;
+      }
+
+      .closing-names {
+        font-size: 18px;
+      }
 
       .nav-btn {
         padding: 9px 11px;
         font-size: 9px;
       }
 
-      .page-controls { gap: 7px; }
-      .page-progress { gap: 5px; }
-      .progress-dot { width: 5px; height: 5px; }
-      .progress-dot.active { width: 17px; }
-      .page-counter { min-width: 34px; font-size: 9px; }
+      .page-controls {
+        gap: 7px;
+      }
+
+      .page-progress {
+        gap: 5px;
+      }
+
+      .progress-dot {
+        width: 5px;
+        height: 5px;
+      }
+
+      .progress-dot.active {
+        width: 17px;
+      }
+
+      .page-counter {
+        min-width: 34px;
+        font-size: 9px;
+      }
     }
 
     @media (max-width: 390px) {
-      .book { min-height: 660px; }
-      .page-inner { padding-left: 21px; padding-right: 21px; }
-      .cover-layout { gap: 15px; }
-      .story-photo-frame { width: min(40%, 175px); }
-      .story-photo { max-height: 205px; }
-      .story-body { font-size: 10px; }
-      .schedule-time { font-size: 20px; }
-      .schedule-desc { font-size: 9px; }
-      .venue-info { font-size: 11px; }
-      .nav-btn span { display: none; }
+      .book {
+        min-height: 660px;
+      }
+
+      .page-inner {
+        padding-left: 21px;
+        padding-right: 21px;
+      }
+
+      .cover-layout {
+        gap: 15px;
+      }
+
+      .story-photo-frame {
+        width: min(78%, 260px);
+      }
+
+      .story-photo {
+        max-height: 310px;
+      }
+
+      .story-body {
+        font-size: 10px;
+      }
+
+      .schedule-time {
+        font-size: 20px;
+      }
+
+      .schedule-desc {
+        font-size: 9px;
+      }
+
+      .venue-info {
+        font-size: 11px;
+      }
+
+      .nav-btn span {
+        display: none;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
@@ -1200,13 +1366,12 @@
                   data-src="./1.png"
                   width="592"
                   height="738"
-                  loading="lazy"
                   decoding="async"
                   fetchpriority="low"
                   alt="朱义奇与李珍婚纱照">
                 <figcaption class="photo-caption">
-                  <span>HONG JIANGLIU</span>
-                  <span>JIANG YIJING</span>
+                  <span>ZHU YIQI</span>
+                  <span>LI ZHEN</span>
                 </figcaption>
               </figure>
             </div>
@@ -1383,35 +1548,68 @@
 
       const TURN_MS = reduceMotion ? 30 : 940;
 
-      // 第二页照片：只在访客准备翻到第二页时才加载。
+      // ==========================================================
+      // 图片加载优化
+      // 图片仍然使用仓库中的 ./1.png，不使用 Base64。
+      // 首页渲染后，在浏览器空闲时提前下载和解码。
+      // ==========================================================
+
       const storyPhoto = document.getElementById('storyPhoto');
       let storyPhotoRequested = false;
 
-      function loadStoryPhoto() {
-        if (!storyPhoto || storyPhotoRequested) return;
+      function loadStoryPhoto(priority = 'low') {
+        if (!storyPhoto) return;
+
+        // 如果已经开始请求，只提高优先级，不重复请求。
+        if (storyPhotoRequested) {
+          try {
+            storyPhoto.fetchPriority = priority;
+          } catch (e) {}
+          return;
+        }
 
         storyPhotoRequested = true;
 
-        const imageUrl = storyPhoto.dataset.src;
+        storyPhoto.fetchPriority = priority;
 
-        storyPhoto.addEventListener(
-          'load',
-          () => storyPhoto.classList.add('is-loaded'),
-          { once: true }
-        );
+        storyPhoto.addEventListener('load', async () => {
+          try {
+            if (typeof storyPhoto.decode === 'function') {
+              await storyPhoto.decode();
+            }
+          } catch (e) {}
 
-        storyPhoto.addEventListener(
-          'error',
-          () => {
-            storyPhoto.alt =
-              '婚纱照加载失败，请确认 1.png 与 index.html 位于同一目录';
+          storyPhoto.classList.add('is-loaded');
+        }, { once: true });
 
-            storyPhoto.classList.add('is-loaded');
-          },
-          { once: true }
-        );
+        storyPhoto.addEventListener('error', () => {
+          storyPhoto.alt =
+            '婚纱照加载失败，请确认 1.png 与 index.html 位于同一目录';
 
-        storyPhoto.src = imageUrl;
+          storyPhoto.classList.add('is-error');
+        }, { once: true });
+
+        // 真正开始请求图片。
+        storyPhoto.src = storyPhoto.dataset.src;
+      }
+
+      // 页面初次显示后，在空闲时后台加载图片。
+      // 不阻塞首页文字、样式和翻页按钮的显示。
+      function schedulePhotoPreload() {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(
+            () => loadStoryPhoto('low'),
+            { timeout: 1200 }
+          );
+        } else {
+          window.setTimeout(() => loadStoryPhoto('low'), 500);
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        schedulePhotoPreload();
+      } else {
+        window.addEventListener('load', schedulePhotoPreload, { once: true });
       }
 
       function updateControls() {
@@ -1434,12 +1632,12 @@
         const page = pages[current];
         const nextPage = pages[current + 1];
 
-        // 翻到第二页时请求照片。
+        // 翻到第二页时提高图片加载优先级。
         if (Number(nextPage.dataset.page) === 1) {
-          loadStoryPhoto();
+          loadStoryPhoto('high');
         }
 
-        // 必须先显示下一页，否则翻页可能出现空白。
+        // 先显示下一页，避免翻页时出现空白。
         nextPage.classList.remove('is-hidden');
 
         page.classList.add('is-turned');
@@ -1525,13 +1723,23 @@
         el.addEventListener('click', turnNext);
       });
 
-      // 鼠标悬停或手机触碰翻页按钮时，提前请求第二页照片。
-      // 不会影响首页首次加载。
-      [nextBtn, ...document.querySelectorAll('[data-next]')].forEach(el => {
-        el.addEventListener('pointerenter', loadStoryPhoto, { once: true });
+      // 用户准备翻页时，立即提高图片请求优先级。
+      const preloadTriggers = [
+        nextBtn,
+        ...document.querySelectorAll('[data-next]'),
+        ...document.querySelectorAll('[data-goto="1"]')
+      ];
+
+      preloadTriggers.forEach(el => {
+        el.addEventListener(
+          'pointerenter',
+          () => loadStoryPhoto('high'),
+          { once: true }
+        );
+
         el.addEventListener(
           'touchstart',
-          loadStoryPhoto,
+          () => loadStoryPhoto('high'),
           { once: true, passive: true }
         );
       });
@@ -1581,7 +1789,13 @@
           Math.abs(dx) > 65 &&
           Math.abs(dx) > Math.abs(dy) * 1.25
         ) {
-          dx < 0 ? turnNext() : turnPrev();
+          if (dx < 0) {
+            // 准备向第二页翻页时先加载照片。
+            if (current === 0) loadStoryPhoto('high');
+            turnNext();
+          } else {
+            turnPrev();
+          }
         }
       }, { passive: true });
 
